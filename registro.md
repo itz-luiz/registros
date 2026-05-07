@@ -35,21 +35,26 @@ if(condição) {
 }
 ```
 
-<br>
+<br></br>
 
 # 05/05 - Capítulo 9.5
 
 * In mode: O parâmetro formal recebe o dado do parâmetro real correspondente.
-
-![img](img/in-mode.png)
+<center>
+    <img src="img/in-mode.png">
+</center>
 
 * Out mode: O parâmetro formal transmite o valor para o parâmetro real
 
-![img](img/out-mode.png)
+<center>
+    <img src="img/out-mode.png">
+</center>
 
 * Inout mode: In mode e out mode
 
-![img](img/inout-mode.png)
+<center>
+    <img src="img/inout-mode.png">
+</center>
 
 `Ex:`
 ```c
@@ -105,3 +110,65 @@ double sin(x);
 double sin(double x) {
     ...
 }
+```
+
+<br></br>
+
+# 07/05 - Capítulos 9.6 - 9.9
+
+```c
+float (*pfun)(float, int);
+void qsort(void* v, size_t n, size_t b, int(*cmp)(void*, void*));
+```
+
+```javascript
+function sub1() {
+    var x;
+    
+    function sub2() {
+        alert(x);
+    }
+    
+    function sub3() {
+        var x = 3;
+        sub4(sub2);
+    }
+
+    function sub4(sub x) {
+        var x = 4;
+        subX();
+    }
+
+    x = 1; sub3();
+}
+```
+
+* Shallow: O ambiente de referenciamento da declaração de quem chamou.\
+sub2 &larr; sub4 &rArr; x = 4
+
+* Deep: O ambiente de referenciamento do subprograma.\
+sub2 &larr; sub1 &rArr; x = 1
+
+* ad hoc: O ambiente de referenciamento de quando foi parâmetro real.\
+sub2 &larr; sub3 &rArr; x = 3
+___
+* Shallow não é "interessante" para escopo estático com aninhamento de funções.
+
+```c
+int myfun2(int, int);
+int (*pfun2)(int, int);
+
+pfun2 = myfun2; // pfun2(1, 2);
+```
+&rarr; Passagem sempre in mode
+
+* Sobrecarga: Tem o mesmo nome que um outro subprograma.\
+&rarr; Deve ter protocolo distinto: mesmo nome, mas ordem, #, tipos dos parâmetros diferentes, retornos diferentes, etc.\
+&rarr; Coerção dos parâmetros pode prejudicar a resolução da ambiguidade.
+
+```c++
+int pow(double x);
+int pow(int x);
+// ...
+int x = pow(2);
+```
