@@ -172,3 +172,73 @@ int pow(int x);
 // ...
 int x = pow(2);
 ```
+
+<br></br>
+
+# 12/05 - Capítulo 9.10
+
+* Subprograma polimórfico: Usa parâmetros de diferentes tipos em ativações diferentes.
+
+    * Ad hoc &equiv; Sobrecarga
+    * Subtipo: Variável do tipo T pode acessar qualquer objeto T ou outro tipo derivado.
+    * Paramétrico: Parâmetros genéricos que esão utilizados para descrever os tipos dos parâmetros.
+
+    ```c++
+    template <class Type>
+    Type max(Type first, Type second) {
+        return first > second ? first : second;
+    }
+    ```
+
+    ```c
+    #define MAX(first, second) ((first) > (second) ? (first) : (second));
+    ```
+    
+    max(x++, y) != MAX(x++, y)
+ 
+    ```python
+    def __add__ (self, second):
+        return Complex(self.real + second.real, self.imag + second.imag)
+    ```
+
+    ```c++
+    Complex operator + (Complex &second) {
+        return Complex(real + second.real, imag + second.imag);
+    }
+    ```
+<br>
+
+* Closure (Fechamento): Subprograma e ambiente de referenciamento onde foi definido.
+
+```javascript
+function makeAdder(x) {
+    return function(y) { return x + y; }
+}
+
+var add10 = makeAdder(10);
+var add5 = makeAdder(5);
+```
+
+add10(20) = 30\
+add5(20) = 25
+
+* Corrotinas: Unidade simétrica de controle. Pode possuir vários pontos de entrada, que são controladas pela corrotinas.
+
+```
+sub col1() {
+    ...
+    resume co2();
+    ...
+    resume co3();
+    ...
+}
+```
+&emsp; &emsp; Deve manter o histórico das ativações, e variáveis locais devem ser estáticas.
+
+<center>
+    <img src="img/corrotina-1.png">
+</center>
+
+<center>
+    <img src="img/corrotina-2.png">
+</center>
