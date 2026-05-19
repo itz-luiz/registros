@@ -242,3 +242,77 @@ sub col1() {
 <center>
     <img src="img/corrotina-2.png">
 </center>
+
+<br></br>
+
+# 19/05 - Capítulo 11
+
+* Abstração: Representação "mínima" de uma entidade.
+
+* Processo: Provê uma forma de especificar um processo, sem descrever os detalhes.
+
+* Tipo Abstrato de Dados (TAD): Fechamento que inclui a representação de um tipo específico de dados, e os subprogramas que o manipulam (ex: Objeto).
+
+* Usuário
+    1. Permitir "esconder" variáveis declaradas
+    2. Manipular os objetos do tipo
+
+* Getters & Setters
+    1. Manuntenibilidade
+    2. Imposição de requisitos (setter)
+    3. Read-only (getters)
+
+* "Esconder" em C++: private, protected != public
+
+* Funções: Construtor e Destrutor
+
+```c++
+class Stack {
+    private:
+        int n;
+        ...
+    public:
+        stack() { ... }
+        ~stack() { ... }
+        ...
+}
+```
+```c++
+template <typenmae T>
+class Stack {
+    private:
+        T* ptr;
+        int n;
+    ...
+}
+```
+Exemplo em C :
+```h
+struct Stack {
+    ...
+}
+
+struct Stack; // .h
+```
+```c
+struct Stack {
+    ...
+}; // .c
+```
+
+```c++
+namespace ift {
+    class Image {
+        private:
+            int x, y, z;
+        
+        public:
+            Image(int l, int a, int p);
+            ~Image();
+            ...
+    }
+}
+
+// using namespace ift;\
+// ~~ift::~~ Image img(5,5,1);
+```
