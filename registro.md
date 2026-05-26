@@ -364,3 +364,77 @@ Professor p = new Pessoa();
 * Método abstrato e classe abstrata.
 
 * Princípio da substituição: A linguagem permite trocar a variável por uma ancestral sem afetar o comportamento.
+
+<br></br>
+
+# 26/05 - Capítulo 13
+
+* Concorrência:
+    1. Instrução
+    2. Declaração
+    3. Unidade
+    4. Programa
+
+* Eficiência e portabilidade.
+
+* Escalável: A velocidade cresce a medida que mais processadores estiverem disponíveis.
+
+* Concorrência física: Se tem mais de um processador &rarr; unidades podem executar simultaneamente.
+
+* Concorrência lógica: Troca de execuções em um único processador.
+
+* Multithread: Programa possui mais de uma thread de controle.
+
+<br>
+
+<center>
+    <img src="img/fork-join.png">
+</center>
+
+<br>
+
+```c
+// build-essentials -lgomp
+#pragma omp parallel for
+    for(int i=0; i < 10; i++) {
+        printf("%d\n", i);
+    }
+```
+
+* Razões:
+    1. Eficiência
+    2. Speed up
+    3. Nova perspectiva
+    4. Distribuída
+
+* Tarefa: Unidade de programa que pode estar em concorrência com outras unidades (ex: processo).
+
+* Funções servem como tarefas, que são executadas por threads.
+
+* Tarefa vs subprograma:
+    1. Chamada
+    2. Espera
+    3. Retorno
+
+* Heavyweight: Executa em seu próprio endereçamento\
+Lightweight: Executa em um endereço compartilhado
+
+* Tarefas disjuntas: Não há comunicação ou interferência entre elas.
+
+* Sincronização: Controla a ordem de execução das tarefas.
+    * Cooperação: A espera B para ser executada.
+    * Competição: A e B competem por um recurso.
+
+* Produtor & Consumidor
+
+<center>
+    <img src="img/produtor-consumidor.png">
+</center>
+
+* Condição de corrida: Duas ou mais tarefas competem pelo acesso ao recurso compartilhado, podendo alterar o comportamento do programa.
+
+<center>
+    <img src="img/condicao-corrida.png">
+</center>
+
+* Semáforo, Monitor, Mensagem
