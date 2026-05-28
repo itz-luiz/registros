@@ -438,3 +438,81 @@ Lightweight: Executa em um endereço compartilhado
 </center>
 
 * Semáforo, Monitor, Mensagem
+
+<br></br>
+
+# 28/05 - Capítulo 14
+
+```c
+float div(float a, float b, struct err* msg);
+
+struct err* div(float a, float b, float* res);
+struct err* gloabal;
+```
+
+* Exceção: Ocorrência de um evento inesperado (positivo ou negativo) detectado ou pelo hardware ou pelo software, e requer uma manipulação especializada.
+
+* Tratamento de exceção: Feito por um gerenciador de exceção quando esta ocorrer.
+
+```c
+float div(float a, float b) {
+    if(b == 0) goto divzeroerr;
+    return a/b;
+divzeroerr:
+    printf("b é zero!");
+    global = ERRO_DIV_ZERO;
+    return 0;
+}
+```
+
+* O lançamento de exceções (throw) permite que a mesma possa ser resolvida em outra unidade, seja estática ou dinâmica.
+
+A throws Excepetion E\
+B &rarr; A
+
+```c++
+try {
+    // código possível de erro
+} catch (parametro formal) {
+    // Gerenciamento
+} catch (parametro formal) {
+    // Gerenciamento
+}
+```
+
+* Programação convencional: O código especifica a ordem de execução (é bem definida).
+
+* Orientação a Eventos: Partes do programa são executados em tempos imprevisíveis, geralmente iniciados pela interação do usuário.
+
+* Evento: Notificação de que algo ocorreu, e é gerenciado por um trecho de código em "resposta" ao evento.
+
+```java
+ButtonGroup p = new ButtonGroup();
+JRadioButton b1 = new JRadioButton();
+p.add(b1);
+```
+
+<center>
+    <img src="img/evento.jpg">
+</center>
+
+```java
+public class RadioB extends JPanel implements ItemListener {
+    private JTextField txt;
+    private Font boldFont;
+    private JRadioButton bold;
+    private ButtonGroup group;
+
+    public RadioB() {
+        ...
+    }
+
+    public void itemStateChanged(ItemEvent e) {
+        if(bold.isSelected()) {
+            txt.setFont(boldFont);
+        }
+    }
+
+    ...
+}
+```
