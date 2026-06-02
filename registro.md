@@ -516,3 +516,64 @@ public class RadioB extends JPanel implements ItemListener {
     ...
 }
 ```
+
+<br></br>
+
+# 02/06 - Capítulo 15
+
+* Domínio e Imagem
+
+<center>
+    <img src="img/dominio-imagem.jpg">
+</center>
+
+* A avaliação de funçoes matemáticas é realizada através de recursões e expressões adicionais.
+
+```c
+for(int i=0; i<n; i++) sum += i;
+...
+int fun(int n) {
+    return (n == 0) ? 0 : n + fun(n-1);
+}
+```
+
+* Como nao possuem efeitos colaterais e não dependem de valores externos, a função garante a mesma saída.
+
+* Não existe o conceito de variáveis na matemática e em linguagem funcional pura.
+
+* Notação Lambda
+
+<center>
+    <img src="img/notacao-lambda.png">
+</center>
+
+* Fornece um meio de definir funções anônimas.
+
+* Expressão lambda: especifica os parâmetros e o mapeamento da função.
+
+Lambda Calculus
+> &lambda;(x) x * x * x\
+> (&lambda;(x) x * x * x) (2)
+
+* Fornece um meio para especificar funções, como aplica-lás e recursão.
+
+* Função de primeira ordem: Função que recebe uma ou mais funções em parâmetros, ou provê uma função como resultado.\
+Ex: Composição
+
+> (&lambda;(f, g, x)(f(g(x)))) (a, b, 2) &rarr; (a * b (2))\
+> (&lambda;(x) x * x)(2, 4) &rarr; (4, 16)
+
+* Lazy e Early evaluation
+
+```Haskell
+fact n
+    | n == 0 = 1
+    | n == 1 = 1
+    | n > 1 = n + fact(n-1)
+```
+```Haskell
+foo [] = []
+foo (h:t) = foo[b | b <- t, b < h]
+            ++ [h] ++
+            foo[b | b <- t, b < h]
+```
