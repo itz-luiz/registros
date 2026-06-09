@@ -577,3 +577,56 @@ foo (h:t) = foo[b | b <- t, b < h]
             ++ [h] ++
             foo[b | b <- t, b < h]
 ```
+
+<br></br>
+
+# 09/06 - Capítulo 16
+
+* Paradigma lógico (ou declarativo): Utiliza da forma de lógica simbólica como meio de programação.
+
+* Cálculo de Predicados:
+    * Predicado: Declaração lógica que pode ser verdadeiro ou falso.
+    
+    * Lógica simbólica: Representar proposições, relações entre proposições e como inferir proposições.
+    
+    * Proposições:
+        1. Atômica
+        2. Composta
+
+    > man(jake)\
+    > like(bob, steak)\
+    > f(x,y) :- man(x), like(x,y)
+    
+    * Operadores:
+        * Negação: &not; ! &sim;
+        * Conjunção: &wedge; && $\cap$
+        * Disjunção: &vee; || $\cup$
+        * Equivalência: &equiv;
+        * Implicação (condicional): &rarr; &larr; &sup; &sub;
+
+    * Quantificadores:
+        1. Universal (&forall;)
+        2. Existencial (&exist;)
+
+    * Forma clausal:\
+    &emsp; A1 &wedge; A2 &wedge; A3 &wedge; ... An &rarr; B1 &vee; B2 &vee; B3 &vee; ... Bn\
+    &emsp; antecedente &rarr; consequência
+
+    * Resolução\
+    &emsp; parent(bob, jake) &rarr; father(bob, jake) &vee; mother(bob, jake)\
+    &emsp; father(bob, jake) &wedge; father(jake, fred) &rarr; grandfather(bob, fred)\
+    &there4;
+    &emsp; parent(bob, jake) &wedge; father(jake, fred) &rarr; mother(bob, jake) &vee; grandfather(bob, fred)
+
+    * Refutação completa: Habilidade em detectar inconsistências em um conjunto de proposições.
+
+    * Cláusula de Horn:
+        1. Possui uma proposição atômica como antecedente
+        2. O antecedente é vazio\
+    likes(bob, trout) &larr; likes(bob, fish) &wedge; fish(trout)\
+    father(bob, jake)
+
+    * Linguagens imperativas e funcionais\
+    $\hookrightarrow$ O que deve ser feito e como\
+    Paradigma lógico\
+    $\hookrightarrow$ O que quer descobrir
