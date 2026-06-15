@@ -335,7 +335,7 @@ namespace ift {
 
 * Filha &ne; Pai
     1. Classe filha tem mais métodos / atributos que o pai
-    2. Classe filha pode modificar o comportamento dos métodos Sobrecarga
+    2. Classe filha pode modificar o comportamento dos métodos (Sobrescrita)
     3. Classe pai define atributos privados
 
 * Dois tipo de variáveis e de métodos:
@@ -355,7 +355,7 @@ class Pilha {
 
 * Herança Simples: A subclasse herda de uma única classe.
 
-* Herança Simples: A subclasse herda de mais de uma classe.
+* Herança Composta: A subclasse herda de mais de uma classe.
 
 ```java
 Professor p = new Pessoa();
